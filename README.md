@@ -4,7 +4,7 @@ Run [Superwhisper for Linux](https://superwhisper.com/linux) from the COSMIC app
 
 This unofficial community guide targets **Fedora 45 COSMIC Atomic, Wayland, x86-64, a US keyboard and Superwhisper 1.5.0**. It uses a user-local installation with no sudo, rpm-ostree layering, Homebrew packages or permanent changes to the base image. Superwhisper is distributed separately by its publisher.
 
-## TL:DR (aka "AI agent go brrrrr")
+## TL;DR (aka "AI agent go brrrrr")
 
 Copy this prompt into an AI agent that can run commands on your computer.
 
@@ -72,7 +72,7 @@ Read the README and inspect the scripts before executing them.
 - Review [install.py](install.py), the [service](superwhisper.service) and the [virtual keyboard helper](cosmic_paste.py) before running them. The helper can send paste shortcuts to the focused app. Use a blank editor for the first test.
 - This is a fresh-install procedure. If you already have the working desktop installation described here, keep it. The installer refuses to overwrite existing files. Stop any previous trial daemon before installing. Older trial profiles are separate and are not imported automatically.
 
-## Install
+## Install (like we did back in my day! We compiled our own packages and we liked it!)
 
 Download and extract the repository ZIP from GitHub, then open a terminal in the extracted folder. Alternatively, clone it with Git.
 
