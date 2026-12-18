@@ -72,7 +72,7 @@ Read the README and inspect the scripts before executing them.
 - Review [install.py](install.py), the [service](superwhisper.service) and the [virtual keyboard helper](cosmic_paste.py) before running them. The helper can send paste shortcuts to the focused app. Use a blank editor for the first test.
 - This is a fresh-install procedure. If you already have the working desktop installation described here, keep it. The installer refuses to overwrite existing files. Stop any previous trial daemon before installing. Older trial profiles are separate and are not imported automatically.
 
-## Install (like we did back in my day! We compiled our own packages and we liked it!)
+## Install (for humans!)
 
 Download and extract the repository ZIP from GitHub, then open a terminal in the extracted folder. Alternatively, clone it with Git.
 
