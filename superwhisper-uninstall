@@ -1,0 +1,37 @@
+#!/usr/bin/python3
+"""Remove only the files created by the community installer."""
+from pathlib import Path
+import argparse
+from datetime import datetime
+import shutil
+import subprocess
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--purge", action="store_true", help="Also delete profile and history")
+parser.add_argument("--check", action="store_true", help="Show paths without changing anything")
+args = parser.parse_args()
+home = Path.home()
+root = home/".local/opt/superwhisper"
+unit = home/".config/systemd/user/superwhisper.service"
+paths = [unit, home/".local/share/applications/com.superwhisper.Superwhisper.desktop",
+         home/".local/bin/superwhisper", home/".local/bin/superwhisper-uninstall"]
+if root.is_symlink() or not (root/"superwhisper-uninstall").is_file():
+    raise SystemExit("Cannot identify this installation.")
+for path in paths:
+    if path.is_symlink() or (path.exists() and path.read_bytes()!=(root/path.name).read_bytes()):
+        raise SystemExit(f"File has changed. Check before removal: {path}")
+print("Remove the two custom shortcuts in COSMIC Settings.")
+if args.check:
+    print(root,*paths,sep="\n")
+    raise SystemExit()
+subprocess.run(["systemctl","--user","disable","--now",unit.name],check=True)
+if not args.purge and (root/"profile").exists():
+    saved=home/".local/share"/datetime.now().strftime("superwhisper-profile-%Y%m%d-%H%M%S")
+    if saved.exists():
+        raise SystemExit("Backup already exists.")
+    (root/"profile").rename(saved)
+    print("Saved profile in",saved)
+for path in paths:
+    path.unlink(missing_ok=True)
+shutil.rmtree(root)
+subprocess.run(["systemctl","--user","daemon-reload"],check=True)

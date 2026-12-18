@@ -1,0 +1,23 @@
+#!/usr/bin/python3
+import os, sys
+args = sys.argv[1:]
+app = None
+options = iter(args)
+for item in options:
+    if item == "--":
+        item = next(options, None)
+    elif item in ("-a", "--app-name"):
+        app = next(options, None)
+        continue
+    elif item.startswith("--app-name="):
+        app = item.split("=", 1)[1]
+        continue
+    elif item in ("-u","--urgency","-t","--expire-time","-i","--icon","-c","--category","-h","--hint","-A","--action","-r","--replace-id"):
+        next(options, None)
+        continue
+    elif item.startswith("-"):
+        continue
+    if app == "Superwhisper" and item == "Copied to clipboard":
+        sys.exit(0)
+    break
+os.execv("/usr/bin/notify-send", ["notify-send", *args])

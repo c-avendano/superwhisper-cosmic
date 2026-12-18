@@ -1,0 +1,31 @@
+#!/usr/bin/bash
+set -eu
+umask 077
+root="$HOME/.local/opt/superwhisper"
+run="$root/app/run.sh"
+export SUPERWHISPER_RUNTIME="${XDG_RUNTIME_DIR:?}/superwhisper"
+export PATH="$root/notification-filter:/usr/bin:$PATH"
+invoke() {
+    export XDG_CONFIG_HOME="$root/profile/config" XDG_DATA_HOME="$root/profile/data"
+    export XDG_CACHE_HOME="$root/profile/cache" XDG_STATE_HOME="$root/profile/state"
+    exec "$run" "$@"
+}
+case "${1:-}" in
+    '') set -- settings --window ;;
+    update) echo 'Automatic updates are disabled to preserve COSMIC patches.' >&2; exit 1 ;;
+    settings|record|start) ;;
+    *) invoke "$@" ;;
+esac
+if ! (invoke status) >/dev/null 2>&1; then
+    if ! systemctl --user is-active --quiet superwhisper.service; then
+        systemctl --user daemon-reload
+        systemctl --user start superwhisper.service
+    fi
+    for i in {1..60}; do
+        if (invoke status) >/dev/null 2>&1; then invoke "$@"; fi
+        sleep .1
+    done
+    echo 'Superwhisper failed to start. Check journalctl --user -u superwhisper.service' >&2
+    exit 1
+fi
+invoke "$@"

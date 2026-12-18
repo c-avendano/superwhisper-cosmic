@@ -1,0 +1,17 @@
+[Unit]
+Description=Superwhisper dictation for COSMIC
+PartOf=graphical-session.target
+After=graphical-session.target pipewire.service wireplumber.service pipewire-pulse.service xdg-desktop-portal.service
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/superwhisper daemon
+ExecStopPost=-%h/.local/bin/superwhisper playback-restore
+ExecStopPost=-%h/.local/bin/superwhisper desktop-release
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target
