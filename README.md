@@ -4,6 +4,67 @@ Run [Superwhisper for Linux](https://superwhisper.com/linux) from the COSMIC app
 
 This unofficial community guide targets **Fedora 45 COSMIC Atomic, Wayland, x86-64, a US keyboard and Superwhisper 1.5.0**. It uses a user-local installation with no sudo, rpm-ostree layering, Homebrew packages or permanent changes to the base image. Superwhisper is distributed separately by its publisher.
 
+## TL:DR (aka "AI agent go brrrrr")
+
+Copy this prompt into an AI agent that can run commands on your computer.
+
+```text
+Install Superwhisper on my COSMIC Wayland desktop using
+https://github.com/c-avendano/superwhisper-cosmic
+
+Read the README, inspect the scripts and check my system for compatibility
+before running the installer. Set up the desktop launcher, automatic startup,
+COSMIC shortcuts (F9 to toggle dictation and Shift+Escape to cancel),
+automatic paste and the clipboard notification filter.
+
+Keep the installation user-local and reversible. Preserve my settings,
+data and existing shortcuts. Ask before making privileged system changes.
+
+Verify the installation, help me test dictation in a blank editor and
+show me how to uninstall it.
+```
+
+<details>
+<summary>Detailed prompt for more control</summary>
+
+```text
+Install Superwhisper on my Linux computer using
+https://github.com/c-avendano/superwhisper-cosmic
+
+Perform the installation directly wherever you have permission.
+Read the README and inspect the scripts before executing them.
+
+1. Check my distribution, CPU architecture, COSMIC Wayland session,
+   keyboard layout and dependencies against the tested configuration.
+   Explain any compatibility issues before proceeding.
+
+2. Check for an existing installation. Preserve my preferences, credentials,
+   history and downloaded models. Do not overwrite an existing setup.
+
+3. Keep the installation user-local and easy to remove. Avoid sudo,
+   package layering and changes to the immutable base. Explain any missing
+   dependencies and ask before making privileged or system-wide changes.
+
+4. Follow the README to install the COSMIC paste helper and notification
+   filter. Keep other desktop notifications enabled.
+
+5. Set up the app launcher, icon, terminal command and systemd user service
+   for automatic startup at graphical login.
+
+6. Check for shortcut conflicts. In COSMIC, bind F9 to toggle dictation and
+   Shift+Escape to cancel. Ask me to choose alternatives if either is taken.
+
+7. Check that the service is enabled and running, the app opens and the
+   shortcuts are registered. Help me test recording, transcription and
+   automatic paste in a blank editor with Do Not Disturb off.
+
+8. Investigate failures and distinguish verified results from anything
+   that still needs a live test. Summarize the changes and file locations.
+   Explain how to uninstall while keeping my profile or deleting it.
+```
+
+</details>
+
 ## Before you install
 
 - Use a regular user account in a live COSMIC desktop session. You need a working microphone, PipeWire, systemd user services and desktop portals.
